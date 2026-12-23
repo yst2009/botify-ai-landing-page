@@ -21,13 +21,17 @@ export function Footer() {
         <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-lg mx-auto">
           أول سيلز عقارات آلي يعمل 24 ساعة على الواتساب بذكاء خارق.
         </p>
-        <div className="flex items-center justify-center gap-6 mb-8">
-          <Link href="#features" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">المميزات</Link>
-          <Link href="#how-it-works" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">طريقة العمل</Link>
-          <Link href="#pricing" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">الأسعار</Link>
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mb-8">
+          <Link href="/#features" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">المميزات</Link>
+          <Link href="/#how-it-works" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">طريقة العمل</Link>
+          <Link href="/pricing" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">الأسعار</Link>
+          <Link href="/whatsapp-bot-for-real-estate" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">بوت واتساب للعقارات</Link>
+          <Link href="/real-estate-ai-sales-agent" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">سيلز عقارات آلي</Link>
+          <Link href="/whatsapp-automation-for-real-estate" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">أتمتة واتساب للعقارات</Link>
+          <Link href="/blog" className="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">المدونة</Link>
         </div>
         <p className="text-sm text-slate-400 dark:text-slate-600">
-          © {new Date().getFullYear()} Botify Agents by Dextra-Agent. جميع الحقوق محفوظة.
+          © {new Date().getFullYear()} Botify Agents by Dextra-tech. جميع الحقوق محفوظة.
         </p>
       </div>
     </footer>

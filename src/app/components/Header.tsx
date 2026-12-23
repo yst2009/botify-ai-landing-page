@@ -21,18 +21,19 @@ export function Header() {
               Botify Agents
             </Link>
             <nav className="hidden md:flex items-center gap-6">
-              <Link href="#features" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">المميزات</Link>
-              <Link href="#how-it-works" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">طريقة العمل</Link>
-              <Link href="#pricing" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">الأسعار</Link>
-              <Link href="#faq" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">الأسئلة الشائعة</Link>
+              <Link href="/#features" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">المميزات</Link>
+              <Link href="/#how-it-works" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">طريقة العمل</Link>
+              <Link href="/pricing" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">الأسعار</Link>
+              <Link href="/blog" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">المدونة</Link>
+              <Link href="/#faq" className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">الأسئلة الشائعة</Link>
             </nav>
           </div>
           <div className="flex items-center gap-4">
             <ThemeToggle />
-            <Link href="https://botify-agents-dashboard.vercel.app/" target="_blank" className="hidden md:flex items-center justify-center px-5 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
+            <a href="https://botify-agents-dashboard.vercel.app/" target="_blank" rel="nofollow noopener noreferrer" className="hidden md:flex items-center justify-center px-5 py-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors">
               لوحة التحكم
-            </Link>
-            <Link href="#pricing" className="hidden md:flex items-center justify-center px-6 py-2.5 rounded-xl bg-gradient-to-l from-emerald-600 to-emerald-400 text-white font-bold shadow-lg shadow-emerald-500/30 hover:scale-105 transition-all duration-300">
+            </a>
+            <Link href="/#pricing" className="hidden md:flex items-center justify-center px-6 py-2.5 rounded-xl bg-gradient-to-l from-emerald-600 to-emerald-400 text-white font-bold shadow-lg shadow-emerald-500/30 hover:scale-105 transition-all duration-300">
               ابدأ تجربة مجانية
             </Link>
           </div>
