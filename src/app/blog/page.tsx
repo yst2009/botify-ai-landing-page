@@ -6,7 +6,7 @@ const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/blog";
 
 export const metadata: Metadata = {
-  title: "مدونة Botify Agents | مقالات عن أتمتة المبيعات العقارية والواتساب",
+  title: "مدونة أتمتة المبيعات العقارية والواتساب",
   description:
     "مقالات وأدلة عملية لأصحاب الشركات العقارية عن بوت واتساب للعقارات، أتمتة المبيعات، والذكاء الاصطناعي في التسويق العقاري.",
   keywords: [

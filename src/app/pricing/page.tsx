@@ -13,7 +13,7 @@ const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/pricing";
 
 export const metadata: Metadata = {
-  title: "أسعار بوت واتساب للعقارات | باقات Botify Agents",
+  title: "أسعار بوت واتساب للعقارات | الباقات والتكاليف",
   description:
     "أسعار Botify Agents لتشغيل سيلز عقارات آلي على واتساب: تجربة 7 أيام مجاناً، باقة برو 300$ شهرياً، وباقة برو ماكس 500$ شهرياً. اختر الباقة المناسبة لشركتك العقارية.",
   keywords: [
