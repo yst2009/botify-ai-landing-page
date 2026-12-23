@@ -8,32 +8,65 @@ const cairo = Cairo({
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
+export const SITE_URL = "https://www.dextrasolutions.tech";
+export const SITE_NAME = "Botify Agents";
+
+const TITLE = "Botify Agents | بوت واتساب ذكي للمبيعات العقارية وأتمتة الردود 24/7";
+const DESCRIPTION =
+  "منصة Botify Agents تشغّل مساعد مبيعات عقاري ذكي على واتساب: يرد على عملائك في ثوانٍ، يطابق طلباتهم مع مخزون عقاراتك من Excel و PDF، ويقودهم للمعاينة. تجربة 7 أيام لشركات العقارات في مصر والخليج.";
+
 export const metadata: Metadata = {
-  title: "Botify Agents | Advanced AI Sales Agent for WhatsApp Automation",
-  description: "Automate your customer acquisition and sales workflows with Botify Agents, the leading multi-tenant AI sales agent platform seamlessly integrated with WhatsApp and Supabase.",
-  keywords: ["AI Sales Agent", "WhatsApp Automation", "SaaS", "Real Estate AI", "Automated Sales Bot", "Botify Agents"],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | Botify Agents",
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "بوت واتساب للعقارات",
+    "سيلز عقارات آلي",
+    "أتمتة المبيعات العقارية",
+    "مساعد ذكي للعقارات",
+    "واتساب بيزنس للشركات العقارية",
+    "بوت رد آلي",
+    "AI Sales Agent",
+    "WhatsApp Automation",
+    "Real Estate AI",
+    "Botify Agents",
+    "Dextra-tech",
+  ],
+  applicationName: SITE_NAME,
+  authors: [{ name: "Dextra-tech", url: SITE_URL }],
+  creator: "Dextra-tech",
+  publisher: "Dextra-tech",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Botify Agents | Advanced AI Sales Agent for WhatsApp Automation",
-    description: "Automate your customer acquisition and sales workflows with Botify Agents, the leading multi-tenant AI sales agent platform seamlessly integrated with WhatsApp and Supabase.",
-    url: "https://botify-agents.vercel.app",
-    siteName: "Botify Agents",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Botify Agents - Advanced AI Sales Agent",
-      },
-    ],
-    locale: "en_US",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "ar_EG",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Botify Agents | Advanced AI Sales Agent for WhatsApp Automation",
-    description: "Automate your customer acquisition and sales workflows with Botify Agents, the leading multi-tenant AI sales agent platform seamlessly integrated with WhatsApp and Supabase.",
-    images: ["/og-image.jpg"],
+    title: TITLE,
+    description: DESCRIPTION,
   },
+  category: "technology",
 };
 
 export default function RootLayout({

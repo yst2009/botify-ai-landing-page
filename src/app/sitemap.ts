@@ -1,11 +1,13 @@
 import { MetadataRoute } from 'next'
 
+const BASE_URL = 'https://www.dextrasolutions.tech'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://botify-agents.vercel.app',
+      url: `${BASE_URL}/`,
       lastModified: new Date(),
-      changeFrequency: 'monthly', // تعديل التردد ليكون شهرياً
+      changeFrequency: 'weekly',
       priority: 1.0,
     },
   ]
