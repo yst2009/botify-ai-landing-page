@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bell, Search, LayoutDashboard, MessageSquare, Package, CreditCard, ChevronDown } from "lucide-react";
-// Safely importing the local image file
-import logo from "./Botify-Agents.jpg";
 
 export function DashboardNavbar() {
   return (
@@ -13,12 +11,14 @@ export function DashboardNavbar() {
           {/* Left Section: Logo & Platform Badge */}
           <div className="flex items-center gap-6">
             <Link href="/dashboard" className="flex items-center gap-4 group">
-              <div className="w-10 h-10 flex items-center justify-center overflow-hidden">
+              <div className="w-11 h-11 flex items-center justify-center overflow-hidden rounded-xl bg-white border border-slate-700 p-1.5">
                 <Image 
-                  src={logo} 
+                  src="/logo-mark.png" 
                   alt="Botify Agents" 
+                  width={36}
+                  height={36}
                   priority
-                  className="h-full w-full object-contain transition-all duration-300 mix-blend-multiply dark:invert dark:mix-blend-screen dark:brightness-150 dark:contrast-125"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div className="hidden sm:flex items-center gap-3 border-l border-slate-800/60 pl-4 ml-2">

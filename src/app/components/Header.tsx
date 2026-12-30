@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ThemeToggle } from "./ThemeToggle";
-import botifyLogo from "./Botify Agents.jpg";
 
 export function Header() {
   return (
@@ -10,12 +9,14 @@ export function Header() {
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-3 text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-              <div className="w-10 h-10 flex items-center justify-center overflow-hidden">
+              <div className="w-11 h-11 flex items-center justify-center overflow-hidden rounded-xl bg-white border border-slate-200 dark:border-slate-700 p-1.5">
                 <Image 
-                  src={botifyLogo} 
+                  src="/logo-mark.png" 
                   alt="Botify Agents" 
+                  width={36}
+                  height={36}
                   priority
-                  className="h-full w-full object-contain transition-all duration-300 mix-blend-multiply dark:invert dark:mix-blend-screen dark:brightness-150 dark:contrast-125"
+                  className="h-full w-full object-contain"
                 />
               </div>
               Botify Agents
