@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -36,6 +36,18 @@ export const metadata: Metadata = {
     "Dextra-tech",
   ],
   applicationName: SITE_NAME,
+  // favicon.ico and apple-icon.png come from the src/app file conventions.
+  // This adds a light-mark variant for dark browser tabs.
+  icons: {
+    icon: [
+      {
+        url: "/favicon-dark.png",
+        type: "image/png",
+        sizes: "48x48",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+  },
   authors: [{ name: "Dextra-tech", url: SITE_URL }],
   creator: "Dextra-tech",
   publisher: "Dextra-tech",
@@ -67,6 +79,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   category: "technology",
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+  ],
 };
 
 export default function RootLayout({

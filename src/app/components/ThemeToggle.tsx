@@ -2,31 +2,38 @@
 
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
+
+/** True after hydration, false on the server render. */
+function useMounted() {
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+}
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useMounted();
 
   if (!mounted) {
-    return <div className="w-10 h-10" />; // placeholder
+    return <div className="w-10 h-10" aria-hidden="true" />;
   }
+
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
       className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all duration-200 flex items-center justify-center"
-      aria-label="Toggle Theme"
+      aria-label={isDark ? "التبديل إلى الوضع النهاري" : "التبديل إلى الوضع الليلي"}
+      aria-pressed={isDark}
     >
-      {theme === "dark" ? (
-        <Sun size={20} className="text-amber-400 animate-pulse" />
-      ) : (
-        <Moon size={20} />
-      )}
+      {isDark ? <Sun size={20} className="text-amber-400" /> : <Moon size={20} />}
     </button>
   );
 }

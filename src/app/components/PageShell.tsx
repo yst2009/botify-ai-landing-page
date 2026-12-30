@@ -6,6 +6,12 @@ export const WHATSAPP_LINK =
   "https://wa.me/201028086887?text=" +
   encodeURIComponent("عايز أجرب Botify Agents على شركتي العقارية");
 
+const PRIMARY_BUTTON =
+  "inline-flex items-center justify-center rounded-xl bg-emerald-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950";
+
+const SECONDARY_BUTTON =
+  "inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800";
+
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -50,14 +56,11 @@ export function PageHero({
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-7 py-3 rounded-xl bg-gradient-to-l from-emerald-600 to-emerald-400 text-white font-bold shadow-lg shadow-emerald-500/30 hover:scale-105 transition-all duration-300"
+            className={PRIMARY_BUTTON}
           >
             ابدأ تجربة مجانية
           </a>
-          <Link
-            href="/pricing"
-            className="px-7 py-3 rounded-xl border-2 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
-          >
+          <Link href="/pricing" className={SECONDARY_BUTTON}>
             شوف الأسعار
           </Link>
         </div>
@@ -131,14 +134,11 @@ export function CtaSection({
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-3.5 rounded-xl bg-gradient-to-l from-emerald-600 to-emerald-400 text-white font-bold shadow-lg shadow-emerald-500/30 hover:scale-105 transition-all duration-300"
+            className={PRIMARY_BUTTON}
           >
             ابدأ تجربة مجانية على واتساب
           </a>
-          <Link
-            href="/"
-            className="px-8 py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors"
-          >
+          <Link href="/" className={SECONDARY_BUTTON}>
             تعرف على المنصة
           </Link>
         </div>

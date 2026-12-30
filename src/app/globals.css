@@ -1,2 +1,9 @@
 @import "tailwindcss";
 @custom-variant dark (&:is(.dark *));
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
