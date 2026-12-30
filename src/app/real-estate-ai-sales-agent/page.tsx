@@ -12,13 +12,14 @@ import {
 import {
   breadcrumbNode,
   faqPageNode,
+  openGraphMeta,
   schemaGraph,
   serviceNode,
   webPageNode,
 } from "../../lib/schema";
 
 const PATH = "/real-estate-ai-sales-agent";
-const TITLE = "سيلز عقارات آلي بالذكاء الاصطناعي | مساعد ذكي يبيع ويؤهّل العملاء";
+const TITLE = "سيلز عقارات آلي: مندوبك الذكي على الواتساب";
 const DESCRIPTION =
   "سيلز عقارات آلي من Botify Agents: مساعد ذكي يرد على العملاء على واتساب في ثوانٍ، يؤهّل الجادين، يطابق طلباتهم مع مخزون عقاراتك، ويقودهم لحجز المعاينة بدون تدخل بشري.";
 
@@ -34,12 +35,12 @@ export const metadata: Metadata = {
     "AI sales agent for real estate",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "سيلز عقارات آلي | Botify Agents",
+  openGraph: openGraphMeta({
+    title: "سيلز عقارات آلي: مندوبك الذكي على الواتساب",
     description: "مساعد مبيعات عقاري ذكي على واتساب يرد ويؤهّل العملاء ويقودهم للمعاينة 24/7.",
-    url: PATH,
+    path: PATH,
     type: "article",
-  },
+  }),
 };
 
 const FAQ = [

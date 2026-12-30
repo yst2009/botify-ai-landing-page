@@ -9,6 +9,28 @@ export const SOFTWARE_ID = `${SITE_URL}/#software`;
 export const LOGO_URL = `${SITE_URL}/logo-mark.png`;
 export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
 
+/** Shared Open Graph fields so every page keeps the same site name and locale. */
+export function openGraphMeta({
+  title,
+  description,
+  path,
+  type = "website",
+}: {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+}) {
+  return {
+    title,
+    description,
+    url: path,
+    siteName: SITE_NAME,
+    locale: "ar_EG",
+    type,
+  };
+}
+
 export function absoluteUrl(path: string) {
   return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
 }

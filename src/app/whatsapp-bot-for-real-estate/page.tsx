@@ -12,13 +12,14 @@ import {
 import {
   breadcrumbNode,
   faqPageNode,
+  openGraphMeta,
   schemaGraph,
   serviceNode,
   webPageNode,
 } from "../../lib/schema";
 
 const PATH = "/whatsapp-bot-for-real-estate";
-const TITLE = "بوت واتساب للعقارات | رد آلي ذكي على عملاء العقارات 24/7";
+const TITLE = "بوت واتساب للعقارات: رد فوري 24 ساعة";
 const DESCRIPTION =
   "بوت واتساب للعقارات من Botify Agents: يرد على العملاء في ثوانٍ، يعرف أسعار ومساحات ووحدات مشروعك من ملف Excel أو PDF، ويحوّل المحادثات لمعاينات. جرّب 7 أيام مجاناً.";
 
@@ -34,12 +35,12 @@ export const metadata: Metadata = {
     "بوت واتساب للعقارات في مصر",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "بوت واتساب للعقارات | Botify Agents",
+  openGraph: openGraphMeta({
+    title: "بوت واتساب للعقارات: رد فوري 24 ساعة",
     description: "بوت واتساب ذكي للشركات العقارية يرد على العملاء في ثوانٍ ويقودهم للمعاينة.",
-    url: PATH,
+    path: PATH,
     type: "article",
-  },
+  }),
 };
 
 const FAQ = [

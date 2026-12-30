@@ -12,13 +12,14 @@ import {
 import {
   breadcrumbNode,
   faqPageNode,
+  openGraphMeta,
   schemaGraph,
   serviceNode,
   webPageNode,
 } from "../../lib/schema";
 
 const PATH = "/whatsapp-automation-for-real-estate";
-const TITLE = "أتمتة واتساب للشركات العقارية | رد آلي وتوزيع عملاء بدون تدخل بشري";
+const TITLE = "أتمتة واتساب للعقارات: كل رسالة تتحوّل لفرصة بيع";
 const DESCRIPTION =
   "أتمتة واتساب للشركات العقارية من Botify Agents: رد آلي فوري على العملاء، ترشيح وحدات من مخزونك، تأهيل العملاء المحتملين، وتحويلهم لفريق المبيعات. تشغيل في 48 ساعة.";
 
@@ -34,13 +35,13 @@ export const metadata: Metadata = {
     "WhatsApp automation real estate",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "أتمتة واتساب للشركات العقارية | Botify Agents",
+  openGraph: openGraphMeta({
+    title: "أتمتة واتساب للعقارات: كل رسالة تتحوّل لفرصة بيع",
     description:
       "أتمتة كاملة لرسايل العملاء على واتساب: رد فوري، ترشيح وحدات، وتأهيل عملاء لفريق المبيعات.",
-    url: PATH,
+    path: PATH,
     type: "article",
-  },
+  }),
 };
 
 const FAQ = [

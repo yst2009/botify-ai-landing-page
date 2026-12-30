@@ -12,12 +12,13 @@ import {
 import {
   breadcrumbNode,
   blogPostingNode,
+  openGraphMeta,
   schemaGraph,
   webPageNode,
 } from "../../../lib/schema";
 
 const PATH = "/blog/whatsapp-bot-buyer-guide";
-const TITLE = "إزاي تختار بوت واتساب للعقارات؟ 10 أسئلة اسألها قبل الشراء";
+const TITLE = "كيف تختار بوت واتساب للعقارات؟ 10 أسئلة قبل الشراء";
 const DESCRIPTION =
   "دليل شراء بوت واتساب للشركات العقارية: 10 أسئلة عن فهم مخزونك، سرعة الرد، تأهيل العملاء، التسليم لفريق المبيعات، الأمان، والتكلفة الحقيقية قبل ما تشترك.";
 
@@ -33,10 +34,12 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PATH },
   openGraph: {
-    title: "إزاي تختار بوت واتساب للعقارات؟ 10 أسئلة قبل الشراء",
-    description: DESCRIPTION,
-    url: PATH,
-    type: "article",
+    ...openGraphMeta({
+      title: "كيف تختار بوت واتساب للعقارات؟ 10 أسئلة قبل الشراء",
+      description: DESCRIPTION,
+      path: PATH,
+      type: "article",
+    }),
     publishedTime: "2026-12-30T00:00:00.000Z",
   },
 };

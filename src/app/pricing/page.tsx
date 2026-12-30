@@ -12,13 +12,14 @@ import {
 import {
   breadcrumbNode,
   faqPageNode,
+  openGraphMeta,
   schemaGraph,
   softwareApplicationNode,
   webPageNode,
 } from "../../lib/schema";
 
 const PATH = "/pricing";
-const TITLE = "أسعار بوت واتساب للعقارات | الباقات والتكاليف";
+const TITLE = "أسعار بوت واتساب للعقارات والباقات";
 const DESCRIPTION =
   "أسعار Botify Agents لتشغيل سيلز عقارات آلي على واتساب: تجربة 7 أيام مجاناً، باقة برو 300$ شهرياً، وباقة برو ماكس 500$ شهرياً. اختر الباقة المناسبة لشركتك العقارية.";
 
@@ -32,12 +33,12 @@ export const metadata: Metadata = {
     "Botify Agents pricing",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "أسعار بوت واتساب للعقارات | Botify Agents",
+  openGraph: openGraphMeta({
+    title: "أسعار بوت واتساب للعقارات والباقات",
     description: "باقات Botify Agents: تجربة 7 أيام، برو 300$، برو ماكس 500$ شهرياً.",
-    url: PATH,
+    path: PATH,
     type: "article",
-  },
+  }),
 };
 
 const FAQ = [

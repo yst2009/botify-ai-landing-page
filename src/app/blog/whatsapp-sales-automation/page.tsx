@@ -9,10 +9,16 @@ import {
   InternalLinks,
   JsonLd,
 } from "../../components/PageShell";
-import { breadcrumbNode, blogPostingNode, schemaGraph, webPageNode } from "../../../lib/schema";
+import {
+  breadcrumbNode,
+  blogPostingNode,
+  openGraphMeta,
+  schemaGraph,
+  webPageNode,
+} from "../../../lib/schema";
 
 const PATH = "/blog/whatsapp-sales-automation";
-const TITLE = "أتمتة المبيعات العقارية بالواتساب: دليل عملي للشركات العقارية";
+const TITLE = "أتمتة المبيعات العقارية بالواتساب: دليل عملي";
 const DESCRIPTION =
   "دليل عملي لأتمتة المبيعات العقارية بالواتساب: ليه سرعة الرد مهمة، إزاي تبني أتمتة ترد على العملاء وتؤهلهم، وأخطاء شائعة تخلي العميل يروح لشركة تانية.";
 
@@ -28,11 +34,13 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PATH },
   openGraph: {
-    title: "أتمتة المبيعات العقارية بالواتساب: دليل عملي",
-    description:
-      "إزاي تستخدم أتمتة الواتساب في الشركة العقارية عشان ترد أسرع وتقفل معاينات أكتر.",
-    url: PATH,
-    type: "article",
+    ...openGraphMeta({
+      title: "أتمتة المبيعات العقارية بالواتساب: دليل عملي",
+      description:
+        "إزاي تستخدم أتمتة الواتساب في الشركة العقارية عشان ترد أسرع وتقفل معاينات أكتر.",
+      path: PATH,
+      type: "article",
+    }),
     publishedTime: "2026-12-23T00:00:00.000Z",
   },
 };

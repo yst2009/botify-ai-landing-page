@@ -4,12 +4,13 @@ import { PageShell, PageHero, CtaSection, JsonLd } from "../components/PageShell
 import {
   ORG_ID,
   breadcrumbNode,
+  openGraphMeta,
   schemaGraph,
   webPageNode,
 } from "../../lib/schema";
 
 const PATH = "/blog";
-const TITLE = "مدونة أتمتة المبيعات العقارية والواتساب";
+const TITLE = "مدونة بوت واتساب للعقارات والمبيعات الذكية";
 const DESCRIPTION =
   "مقالات وأدلة عملية لأصحاب الشركات العقارية عن بوت واتساب للعقارات، أتمتة المبيعات، والذكاء الاصطناعي في التسويق العقاري.";
 
@@ -24,12 +25,11 @@ export const metadata: Metadata = {
     "Botify Agents blog",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
-    title: "مدونة Botify Agents",
+  openGraph: openGraphMeta({
+    title: "مدونة بوت واتساب للعقارات والمبيعات الذكية",
     description: "مقالات عن أتمتة المبيعات العقارية وبوت الواتساب.",
-    url: PATH,
-    type: "website",
-  },
+    path: PATH,
+  }),
 };
 
 export const POSTS = [
