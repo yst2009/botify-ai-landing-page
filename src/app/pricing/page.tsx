@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import { PricingSection } from "../components/PricingSection";
 import {
   PageShell,
+  QuickAnswer,
   ContentSection,
   CtaSection,
   FaqList,
   InternalLinks,
   JsonLd,
 } from "../components/PageShell";
+import {
+  breadcrumbNode,
+  faqPageNode,
+  schemaGraph,
+  softwareApplicationNode,
+  webPageNode,
+} from "../../lib/schema";
 
-const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/pricing";
+const TITLE = "أسعار بوت واتساب للعقارات | الباقات والتكاليف";
+const DESCRIPTION =
+  "أسعار Botify Agents لتشغيل سيلز عقارات آلي على واتساب: تجربة 7 أيام مجاناً، باقة برو 300$ شهرياً، وباقة برو ماكس 500$ شهرياً. اختر الباقة المناسبة لشركتك العقارية.";
 
 export const metadata: Metadata = {
-  title: "أسعار بوت واتساب للعقارات | الباقات والتكاليف",
-  description:
-    "أسعار Botify Agents لتشغيل سيلز عقارات آلي على واتساب: تجربة 7 أيام مجاناً، باقة برو 300$ شهرياً، وباقة برو ماكس 500$ شهرياً. اختر الباقة المناسبة لشركتك العقارية.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "أسعار بوت واتساب للعقارات",
     "سعر بوت عقارات",
@@ -25,8 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
   openGraph: {
     title: "أسعار بوت واتساب للعقارات | Botify Agents",
-    description:
-      "باقات Botify Agents: تجربة 7 أيام، برو 300$، برو ماكس 500$ شهرياً.",
+    description: "باقات Botify Agents: تجربة 7 أيام، برو 300$، برو ماكس 500$ شهرياً.",
     url: PATH,
     type: "article",
   },
@@ -47,25 +55,15 @@ const FAQ = [
   },
 ];
 
-const JSON_LD = [
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "الأسعار", item: `${SITE_URL}${PATH}` },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  },
-];
+const JSON_LD = schemaGraph(
+  softwareApplicationNode(),
+  webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, dateModified: "2026-12-30" }),
+  breadcrumbNode([
+    { name: "الرئيسية", path: "/" },
+    { name: "الأسعار", path: PATH },
+  ]),
+  faqPageNode(FAQ),
+);
 
 export default function Page() {
   return (
@@ -75,6 +73,14 @@ export default function Page() {
         <div className="pt-16">
           <PricingSection />
         </div>
+        <QuickAnswer>
+          <p>
+            <strong>أسعار Botify Agents:</strong> الباقة التجريبية مجاناً لمدة 7 أيام (مع تأمين
+            رمزي يُرد بالكامل)، باقة برو 300$ شهرياً للخليج ودولياً، وباقة برو ماكس 500$ شهرياً.
+            وفي مصر: برو من 3,500 إلى 4,500 جنيه شهرياً، وبرو ماكس من 6,000 إلى 7,500 جنيه شهرياً.
+            التشغيل في أقل من 48 ساعة.
+          </p>
+        </QuickAnswer>
         <ContentSection title="إيه اللي بتحصل عليه في كل الباقات؟">
           <ul className="list-disc pr-6 space-y-3">
             <li>رد آلي فوري على عملاء الواتساب 24 ساعة.</li>
@@ -92,7 +98,10 @@ export default function Page() {
           />
         </ContentSection>
         <FaqList items={FAQ} />
-        <CtaSection title="مش متأكد أنهي باقة تناسبك؟" text="كلمنا على الواتساب وهنساعدك تختار الباقة المناسبة لحجم شركتك." />
+        <CtaSection
+          title="مش متأكد أنهي باقة تناسبك؟"
+          text="كلمنا على الواتساب وهنساعدك تختار الباقة المناسبة لحجم شركتك."
+        />
       </PageShell>
     </>
   );

@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import {
   PageShell,
   PageHero,
+  QuickAnswer,
   ContentSection,
   FaqList,
   CtaSection,
   InternalLinks,
   JsonLd,
 } from "../components/PageShell";
+import {
+  breadcrumbNode,
+  faqPageNode,
+  schemaGraph,
+  serviceNode,
+  webPageNode,
+} from "../../lib/schema";
 
-const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/whatsapp-automation-for-real-estate";
+const TITLE = "أتمتة واتساب للشركات العقارية | رد آلي وتوزيع عملاء بدون تدخل بشري";
+const DESCRIPTION =
+  "أتمتة واتساب للشركات العقارية من Botify Agents: رد آلي فوري على العملاء، ترشيح وحدات من مخزونك، تأهيل العملاء المحتملين، وتحويلهم لفريق المبيعات. تشغيل في 48 ساعة.";
 
 export const metadata: Metadata = {
-  title: "أتمتة واتساب للشركات العقارية | رد آلي وتوزيع عملاء بدون تدخل بشري",
-  description:
-    "أتمتة واتساب للشركات العقارية من Botify Agents: رد آلي فوري على العملاء، ترشيح وحدات من مخزونك، تأهيل العملاء المحتملين، وتحويلهم لفريق المبيعات. تشغيل في 48 ساعة.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "أتمتة واتساب للعقارات",
     "أتمتة واتساب للشركات العقارية",
@@ -53,42 +62,20 @@ const FAQ = [
   },
 ];
 
-const JSON_LD = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
+const JSON_LD = schemaGraph(
+  serviceNode({
+    path: PATH,
     name: "أتمتة واتساب للشركات العقارية",
     serviceType: "WhatsApp automation for real estate companies",
-    provider: { "@type": "Organization", name: "Dextra-tech", url: SITE_URL },
-    areaServed: ["EG", "SA", "AE"],
-    availableLanguage: ["ar", "en"],
-    url: `${SITE_URL}${PATH}`,
-    description:
-      "أتمتة ردود واتساب للشركات العقارية: رد فوري، تأهيل عملاء، ترشيح وحدات، وتحويلهم لفريق المبيعات.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "أتمتة واتساب للعقارات",
-        item: `${SITE_URL}${PATH}`,
-      },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  },
-];
+    description: DESCRIPTION,
+  }),
+  webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, dateModified: "2026-12-30" }),
+  breadcrumbNode([
+    { name: "الرئيسية", path: "/" },
+    { name: "أتمتة واتساب للعقارات", path: PATH },
+  ]),
+  faqPageNode(FAQ),
+);
 
 export default function Page() {
   return (
@@ -100,6 +87,15 @@ export default function Page() {
           title="أتمتة واتساب للشركات العقارية: كل استفسار يتعامل معاه فوراً"
           intro="الإعلانات تجيب عملاء، لكن الرسايل اللي مش بتترد دي اللي تضيّع الميزانية. أتمتة واتساب من Botify Agents بتستقبل كل استفسار، تفهم طلبه، وترشّح له وحدات من مخزونك في نفس اللحظة."
         />
+
+        <QuickAnswer>
+          <p>
+            <strong>أتمتة واتساب للشركات العقارية</strong> تعني أن كل رسالة تصل على رقم الشركة
+            الرسمي يتم الرد عليها تلقائياً في ثوانٍ: أسئلة عن الميزانية والمنطقة والمساحة، ترشيح
+            وحدات من الكتالوج، رد على الأسئلة المتكررة عن التقسيط، وتحويل العميل الجاهز لفريق
+            المبيعات. مع Botify Agents يبدأ التشغيل في أقل من 48 ساعة.
+          </p>
+        </QuickAnswer>
 
         <ContentSection title="المشكلة في الشركات العقارية">
           <p>

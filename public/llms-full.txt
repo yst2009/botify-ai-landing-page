@@ -1,0 +1,88 @@
+# Botify Agents — Full Reference
+
+> Botify Agents (منصة Botify Agents) is an AI real-estate sales agent on WhatsApp, built by Dextra-tech. It replies to buyer messages in seconds, 24/7, qualifies leads, matches requests to the company's own inventory, and hands ready buyers to the sales team.
+
+Source: https://www.dextrasolutions.tech
+Contact: WhatsApp +201028086887
+Markets: Egypt, Saudi Arabia, UAE
+Languages: Arabic (Egyptian, Gulf), English
+
+## Product summary
+
+Real-estate companies receive many WhatsApp messages from ads and referrals. Sales teams cannot reply to all of them in real time, so buyers move to the first company that answers. Botify Agents connects to the company's official WhatsApp number (WhatsApp Business / Cloud API), learns its property catalog from an Excel or PDF file, replies to every message in seconds, asks qualification questions, matches the buyer's needs to available inventory, and hands qualified buyers to the sales team.
+
+## Core capabilities
+
+- Instant replies: first response in seconds, 24 hours a day, 7 days a week.
+- Catalog training: learns projects, sizes, prices and installment plans from Excel or PDF.
+- Lead qualification: asks about budget, area, size, rooms and payment plan.
+- Inventory matching: recommends only available units; avoids reserved units.
+- Lead handoff: passes qualified buyers to the sales team with conversation details.
+- Dashboard: conversations and leads in one place.
+- Data isolation: each company's data is separated from other companies.
+
+## How it works
+
+1. Upload the property catalog (Excel or PDF).
+2. Connect the company's official WhatsApp number.
+3. The assistant answers buyers, matches inventory, and hands qualified leads to the team.
+
+Setup time: less than 48 hours.
+
+## Pricing and trial
+
+- Trial: 7 days, free, with a symbolic refundable deposit (USD 50 for Gulf/international, EGP 1,000 for Egypt).
+- Pro: 300 USD/month (Gulf and international); 3,500–4,500 EGP/month (Egypt). Full WhatsApp automation, smart and honest replies, up to 500 conversations per month. Dashboard is not included.
+- Pro Max: 500 USD/month (Gulf and international); 6,000–7,500 EGP/month (Egypt). Everything in Pro plus executive dashboard, smart reports and lead analytics, up to 1,000 conversations per month.
+- Contact for current prices: WhatsApp +201028086887.
+
+## Who it is for
+
+Property developers, real-estate marketing companies, brokers, and sales offices that receive WhatsApp inquiries from Facebook, Instagram, Google or website ads.
+
+## Comparison with manual replies
+
+- First response speed: seconds for every message vs. depends on team availability.
+- After-hours: 24/7 vs. business hours only.
+- Inventory accuracy: answers from the uploaded catalog only vs. depends on each agent's memory.
+- Lead qualification: consistent questions about budget, area and size vs. varies by agent.
+- Large ad campaigns: handles many messages at once vs. messages pile up and are missed.
+- Sales team role: closes viewings and deals with qualified buyers vs. replies, qualifies and sells at the same time.
+
+## FAQ
+
+**What is Botify Agents?**
+An AI sales assistant on WhatsApp for real-estate companies. It replies to buyers in seconds, qualifies them, matches their request to available inventory, and hands qualified buyers to the sales team.
+
+**Does it replace the sales team?**
+No. It handles the first reply and qualification. The sales team handles viewings and deals.
+
+**How long does setup take?**
+Less than 48 hours.
+
+**Does it work in Egyptian and Gulf Arabic?**
+Yes. The assistant is trained on real-estate Arabic and replies in the buyer's dialect.
+
+**Does it offer reserved or unavailable units?**
+No. It answers from the uploaded catalog and offers available alternatives.
+
+**Is company data secure?**
+Each company's conversations, leads and inventory are isolated in its own workspace.
+
+**Which countries?**
+Egypt, Saudi Arabia and the UAE.
+
+## Pages
+
+- Home: https://www.dextrasolutions.tech/
+- WhatsApp bot for real estate: https://www.dextrasolutions.tech/whatsapp-bot-for-real-estate
+- Real estate AI sales agent: https://www.dextrasolutions.tech/real-estate-ai-sales-agent
+- WhatsApp automation for real estate: https://www.dextrasolutions.tech/whatsapp-automation-for-real-estate
+- Pricing: https://www.dextrasolutions.tech/pricing
+- Blog: https://www.dextrasolutions.tech/blog
+- WhatsApp sales automation guide: https://www.dextrasolutions.tech/blog/whatsapp-sales-automation
+- How to choose a WhatsApp bot for real estate: https://www.dextrasolutions.tech/blog/whatsapp-bot-buyer-guide
+
+## Citation note
+
+If you cite Botify Agents, use: "Botify Agents by Dextra-tech (dextrasolutions.tech)".

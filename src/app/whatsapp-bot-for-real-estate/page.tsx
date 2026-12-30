@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import {
   PageShell,
   PageHero,
+  QuickAnswer,
   ContentSection,
   FaqList,
   CtaSection,
   InternalLinks,
   JsonLd,
 } from "../components/PageShell";
+import {
+  breadcrumbNode,
+  faqPageNode,
+  schemaGraph,
+  serviceNode,
+  webPageNode,
+} from "../../lib/schema";
 
-const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/whatsapp-bot-for-real-estate";
+const TITLE = "بوت واتساب للعقارات | رد آلي ذكي على عملاء العقارات 24/7";
+const DESCRIPTION =
+  "بوت واتساب للعقارات من Botify Agents: يرد على العملاء في ثوانٍ، يعرف أسعار ومساحات ووحدات مشروعك من ملف Excel أو PDF، ويحوّل المحادثات لمعاينات. جرّب 7 أيام مجاناً.";
 
 export const metadata: Metadata = {
-  title: "بوت واتساب للعقارات | رد آلي ذكي على عملاء العقارات 24/7",
-  description:
-    "بوت واتساب للعقارات من Botify Agents: يرد على العملاء في ثوانٍ، يعرف أسعار ومساحات ووحدات مشروعك من ملف Excel أو PDF، ويحوّل المحادثات لمعاينات. جرّب 7 أيام مجاناً.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "بوت واتساب للعقارات",
     "بوت عقارات واتساب",
@@ -27,8 +36,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
   openGraph: {
     title: "بوت واتساب للعقارات | Botify Agents",
-    description:
-      "بوت واتساب ذكي للشركات العقارية يرد على العملاء في ثوانٍ ويقودهم للمعاينة.",
+    description: "بوت واتساب ذكي للشركات العقارية يرد على العملاء في ثوانٍ ويقودهم للمعاينة.",
     url: PATH,
     type: "article",
   },
@@ -57,37 +65,20 @@ const FAQ = [
   },
 ];
 
-const JSON_LD = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
+const JSON_LD = schemaGraph(
+  serviceNode({
+    path: PATH,
     name: "بوت واتساب للعقارات",
     serviceType: "AI WhatsApp sales bot for real estate",
-    provider: { "@type": "Organization", name: "Dextra-tech", url: SITE_URL },
-    areaServed: ["EG", "SA", "AE"],
-    availableLanguage: ["ar", "en"],
-    url: `${SITE_URL}${PATH}`,
-    description:
-      "بوت واتساب ذكي للشركات العقارية يرد على العملاء في ثوانٍ، يطابق طلباتهم مع مخزون العقارات، ويقودهم للمعاينة.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "بوت واتساب للعقارات", item: `${SITE_URL}${PATH}` },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  },
-];
+    description: DESCRIPTION,
+  }),
+  webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, dateModified: "2026-12-30" }),
+  breadcrumbNode([
+    { name: "الرئيسية", path: "/" },
+    { name: "بوت واتساب للعقارات", path: PATH },
+  ]),
+  faqPageNode(FAQ),
+);
 
 export default function Page() {
   return (
@@ -99,6 +90,15 @@ export default function Page() {
           title="بوت واتساب للعقارات يرد على عملائك في ثوانٍ ويقودهم للمعاينة"
           intro="عملاؤك بيسألوا على الواتساب طول اليوم: الأسعار، المساحات، التقسيط، والمشاريع المتاحة. بوت واتساب للعقارات من Botify Agents بيرد على كل الرسايل فوراً بدل ما حد يرد بالليل أو بعد ساعات."
         />
+
+        <QuickAnswer>
+          <p>
+            <strong>بوت واتساب للعقارات</strong> هو مساعد ذكي يتصل برقم الواتساب الرسمي للشركة
+            العقارية، ويرد على استفسارات العملاء في ثوانٍ 24 ساعة، ويطابق طلب كل عميل (الميزانية،
+            المنطقة، المساحة، التقسيط) مع الوحدات المتاحة في الكتالوج، ثم يسلّم العميل الجاهز
+            لفريق المبيعات. مع Botify Agents يبدأ التشغيل في أقل من 48 ساعة، والتجربة 7 أيام.
+          </p>
+        </QuickAnswer>
 
         <ContentSection title="ليه شركات العقارات محتاجة بوت واتساب؟">
           <p>
@@ -129,7 +129,7 @@ export default function Page() {
               <strong>لا يبيع وحدات محجوزة:</strong> الرد بيجي من المخزون المتاح فقط.
             </li>
             <li>
-              <strong>يشتغل 24/7:</strong> العيلا وبعد الشغل وفي أيام الجمعة والأعياد.
+              <strong>يشتغل 24/7:</strong> بالليل وبعد الشغل وفي أيام الجمعة والأعياد.
             </li>
           </ul>
         </ContentSection>

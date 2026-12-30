@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { JsonLd } from "./JsonLd";
+
+export { JsonLd };
 
 export const WHATSAPP_LINK =
   "https://wa.me/201028086887?text=" +
@@ -22,14 +25,6 @@ export function PageShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function JsonLd({ data }: { data: unknown }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
-}
 
 export function PageHero({
   eyebrow,
@@ -63,6 +58,22 @@ export function PageHero({
           <Link href="/pricing" className={SECONDARY_BUTTON}>
             شوف الأسعار
           </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Short, extractable answer placed right under the hero for search and AI answer engines. */
+export function QuickAnswer({ children }: { children: React.ReactNode }) {
+  return (
+    <section className="border-b border-slate-200 bg-emerald-50/60 py-10 dark:border-slate-800 dark:bg-emerald-500/5">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <p className="mb-2 text-sm font-bold text-emerald-700 dark:text-emerald-400">
+          الإجابة السريعة
+        </p>
+        <div className="text-lg leading-relaxed text-slate-800 dark:text-slate-200">
+          {children}
         </div>
       </div>
     </section>

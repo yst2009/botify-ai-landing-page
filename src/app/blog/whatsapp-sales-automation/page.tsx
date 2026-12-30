@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageShell, PageHero, ContentSection, CtaSection, InternalLinks, JsonLd } from "../../components/PageShell";
+import {
+  PageShell,
+  PageHero,
+  QuickAnswer,
+  ContentSection,
+  CtaSection,
+  InternalLinks,
+  JsonLd,
+} from "../../components/PageShell";
+import { breadcrumbNode, blogPostingNode, schemaGraph, webPageNode } from "../../../lib/schema";
 
-const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/blog/whatsapp-sales-automation";
+const TITLE = "أتمتة المبيعات العقارية بالواتساب: دليل عملي للشركات العقارية";
+const DESCRIPTION =
+  "دليل عملي لأتمتة المبيعات العقارية بالواتساب: ليه سرعة الرد مهمة، إزاي تبني أتمتة ترد على العملاء وتؤهلهم، وأخطاء شائعة تخلي العميل يروح لشركة تانية.";
 
 export const metadata: Metadata = {
-  title: "أتمتة المبيعات العقارية بالواتساب: دليل عملي للشركات العقارية",
-  description:
-    "دليل عملي لأتمتة المبيعات العقارية بالواتساب: ليه سرعة الرد مهمة، إزاي تبني أتمتة ترد على العملاء وتؤهلهم، وأخطاء شائعة تخلي العميل يروح لشركة تانية.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "أتمتة المبيعات العقارية",
     "أتمتة واتساب للعقارات",
@@ -27,36 +37,20 @@ export const metadata: Metadata = {
   },
 };
 
-const JSON_LD = [
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: "أتمتة المبيعات العقارية بالواتساب: دليل عملي للشركات العقارية",
-    description:
-      "دليل عملي لأتمتة المبيعات العقارية بالواتساب: سرعة الرد، تأهيل العملاء، وترشيح الوحدات.",
-    url: `${SITE_URL}${PATH}`,
+const JSON_LD = schemaGraph(
+  blogPostingNode({
+    path: PATH,
+    headline: TITLE,
+    description: DESCRIPTION,
     datePublished: "2026-12-23",
-    dateModified: "2026-12-23",
-    inLanguage: "ar",
-    author: { "@type": "Organization", name: "Dextra-tech", url: SITE_URL },
-    publisher: { "@type": "Organization", name: "Dextra-tech", url: SITE_URL },
-    mainEntityOfPage: `${SITE_URL}${PATH}`,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "المدونة", item: `${SITE_URL}/blog` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "أتمتة المبيعات العقارية بالواتساب",
-        item: `${SITE_URL}${PATH}`,
-      },
-    ],
-  },
-];
+  }),
+  webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, dateModified: "2026-12-23" }),
+  breadcrumbNode([
+    { name: "الرئيسية", path: "/" },
+    { name: "المدونة", path: "/blog" },
+    { name: "أتمتة المبيعات العقارية بالواتساب", path: PATH },
+  ]),
+);
 
 export default function Page() {
   return (
@@ -65,9 +59,18 @@ export default function Page() {
       <PageShell>
         <PageHero
           eyebrow="مدونة Botify Agents · 23 ديسمبر 2026"
-          title="أتمتة المبيعات العقارية بالواتساب: دليل عملي للشركات العقارية"
+          title={TITLE}
           intro="الواتساب هو القناة الأولى للتواصل في السوق العقاري. بس أغلب الشركات بتخسر عملاء لأن مفيش حد بيرد بسرعة. الدليل ده يشرح إزاي تحوّل الواتساب لماكينة مبيعات منظمة."
         />
+
+        <QuickAnswer>
+          <p>
+            <strong>أتمتة المبيعات العقارية بالواتساب</strong> هي توصيل رقم الشركة الرسمي بمساعد
+            ذكي يرد على العملاء في ثوانٍ 24 ساعة، يسأل أسئلة تأهيل عن الميزانية والمنطقة
+            والمساحة، يرشّح وحدات من مخزونك، ويسلّم العميل الجاهز لفريق المبيعات. ابدأ برفع كتالوج
+            عقاراتك من Excel أو PDF ثم اربط رقم الواتساب الرسمي.
+          </p>
+        </QuickAnswer>
 
         <ContentSection title="1. ليه سرعة الرد هي الفرق بين صفقة وميعاد ضايع؟">
           <p>

@@ -2,14 +2,15 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { JsonLd } from "./components/JsonLd";
+import { SITE_NAME, SITE_URL, organizationNode, schemaGraph, websiteNode } from "../lib/schema";
+
+const rootStructuredData = schemaGraph(organizationNode(), websiteNode());
 
 const cairo = Cairo({
   subsets: ["arabic"],
   weight: ["300", "400", "500", "600", "700", "800"],
 });
-
-export const SITE_URL = "https://www.dextrasolutions.tech";
-export const SITE_NAME = "Botify Agents";
 
 const TITLE = "Botify Agents | بوت واتساب ذكي للمبيعات العقارية وأتمتة الردود 24/7";
 const DESCRIPTION =
@@ -96,6 +97,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body className={`${cairo.className} min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300`}>
+        <JsonLd data={rootStructuredData} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
         </ThemeProvider>

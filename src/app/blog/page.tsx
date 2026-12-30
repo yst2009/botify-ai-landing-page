@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell, PageHero, CtaSection, JsonLd } from "../components/PageShell";
+import {
+  ORG_ID,
+  breadcrumbNode,
+  schemaGraph,
+  webPageNode,
+} from "../../lib/schema";
 
-const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/blog";
+const TITLE = "مدونة أتمتة المبيعات العقارية والواتساب";
+const DESCRIPTION =
+  "مقالات وأدلة عملية لأصحاب الشركات العقارية عن بوت واتساب للعقارات، أتمتة المبيعات، والذكاء الاصطناعي في التسويق العقاري.";
 
 export const metadata: Metadata = {
-  title: "مدونة أتمتة المبيعات العقارية والواتساب",
-  description:
-    "مقالات وأدلة عملية لأصحاب الشركات العقارية عن بوت واتساب للعقارات، أتمتة المبيعات، والذكاء الاصطناعي في التسويق العقاري.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "مدونة العقارات",
     "أتمتة المبيعات العقارية",
@@ -25,7 +32,7 @@ export const metadata: Metadata = {
   },
 };
 
-const POSTS = [
+export const POSTS = [
   {
     href: "/blog/whatsapp-sales-automation",
     title: "أتمتة المبيعات العقارية بالواتساب: دليل عملي للشركات العقارية",
@@ -33,33 +40,37 @@ const POSTS = [
       "ليه الرسايل اللي مش بتترد دي أغلى مشكلة في التسويق العقاري؟ وإزاي تبني أتمتة واتساب بسيطة ترد على العملاء وتحوّلهم لمعاينات.",
     date: "2026-12-23",
   },
+  {
+    href: "/blog/whatsapp-bot-buyer-guide",
+    title: "إزاي تختار بوت واتساب للعقارات؟ 10 أسئلة اسألها قبل الشراء",
+    excerpt:
+      "قبل ما تشترك في أي بوت واتساب لشركتك العقارية، دي الأسئلة العشرة اللي بتفرق بين بوت بيرد برسائل جاهزة وبين مساعد بيفهم مخزونك ويقفل معاينات.",
+    date: "2026-12-30",
+  },
 ];
 
-const JSON_LD = [
+const JSON_LD = schemaGraph(
   {
-    "@context": "https://schema.org",
     "@type": "Blog",
+    "@id": "https://www.dextrasolutions.tech/blog#blog",
     name: "مدونة Botify Agents",
-    url: `${SITE_URL}${PATH}`,
+    url: "https://www.dextrasolutions.tech/blog",
     inLanguage: "ar",
-    publisher: { "@type": "Organization", name: "Dextra-tech", url: SITE_URL },
-    blogPost: POSTS.map((p) => ({
+    publisher: { "@id": ORG_ID },
+    blogPost: POSTS.map((post) => ({
       "@type": "BlogPosting",
-      headline: p.title,
-      description: p.excerpt,
-      url: `${SITE_URL}${p.href}`,
-      datePublished: p.date,
+      headline: post.title,
+      description: post.excerpt,
+      url: `https://www.dextrasolutions.tech${post.href}`,
+      datePublished: post.date,
     })),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "المدونة", item: `${SITE_URL}${PATH}` },
-    ],
-  },
-];
+  webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, dateModified: "2026-12-30" }),
+  breadcrumbNode([
+    { name: "الرئيسية", path: "/" },
+    { name: "المدونة", path: PATH },
+  ]),
+);
 
 export default function Page() {
   return (
@@ -76,8 +87,11 @@ export default function Page() {
             {POSTS.map((post) => (
               <article
                 key={post.href}
-                className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:border-emerald-500/40 transition-colors"
+                className="bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 hover:border-emerald-500/40 transition-colors"
               >
+                <p className="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {post.date}
+                </p>
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
                   <Link href={post.href} className="hover:text-emerald-600 dark:hover:text-emerald-400">
                     {post.title}

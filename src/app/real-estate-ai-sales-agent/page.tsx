@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import {
   PageShell,
   PageHero,
+  QuickAnswer,
   ContentSection,
   FaqList,
   CtaSection,
   InternalLinks,
   JsonLd,
 } from "../components/PageShell";
+import {
+  breadcrumbNode,
+  faqPageNode,
+  schemaGraph,
+  serviceNode,
+  webPageNode,
+} from "../../lib/schema";
 
-const SITE_URL = "https://www.dextrasolutions.tech";
 const PATH = "/real-estate-ai-sales-agent";
+const TITLE = "سيلز عقارات آلي بالذكاء الاصطناعي | مساعد ذكي يبيع ويؤهّل العملاء";
+const DESCRIPTION =
+  "سيلز عقارات آلي من Botify Agents: مساعد ذكي يرد على العملاء على واتساب في ثوانٍ، يؤهّل الجادين، يطابق طلباتهم مع مخزون عقاراتك، ويقودهم لحجز المعاينة بدون تدخل بشري.";
 
 export const metadata: Metadata = {
-  title: "سيلز عقارات آلي بالذكاء الاصطناعي | مساعد ذكي يبيع ويؤهّل العملاء",
-  description:
-    "سيلز عقارات آلي من Botify Agents: مساعد ذكي يرد على العملاء على واتساب في ثوانٍ، يؤهّل الجادين، يطابق طلباتهم مع مخزون عقاراتك، ويقودهم لحجز المعاينة بدون تدخل بشري.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "سيلز عقارات آلي",
     "مساعد ذكي للعقارات",
@@ -27,8 +36,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PATH },
   openGraph: {
     title: "سيلز عقارات آلي | Botify Agents",
-    description:
-      "مساعد مبيعات عقاري ذكي على واتساب يرد ويؤهّل العملاء ويقودهم للمعاينة 24/7.",
+    description: "مساعد مبيعات عقاري ذكي على واتساب يرد ويؤهّل العملاء ويقودهم للمعاينة 24/7.",
     url: PATH,
     type: "article",
   },
@@ -53,37 +61,20 @@ const FAQ = [
   },
 ];
 
-const JSON_LD = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
+const JSON_LD = schemaGraph(
+  serviceNode({
+    path: PATH,
     name: "سيلز عقارات آلي",
     serviceType: "AI real estate sales agent on WhatsApp",
-    provider: { "@type": "Organization", name: "Dextra-tech", url: SITE_URL },
-    areaServed: ["EG", "SA", "AE"],
-    availableLanguage: ["ar", "en"],
-    url: `${SITE_URL}${PATH}`,
-    description:
-      "مساعد مبيعات عقاري ذكي على واتساب يرد في ثوانٍ، يؤهّل العملاء، ويطابق طلباتهم مع مخزون العقارات.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "سيلز عقارات آلي", item: `${SITE_URL}${PATH}` },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQ.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  },
-];
+    description: DESCRIPTION,
+  }),
+  webPageNode({ path: PATH, name: TITLE, description: DESCRIPTION, dateModified: "2026-12-30" }),
+  breadcrumbNode([
+    { name: "الرئيسية", path: "/" },
+    { name: "سيلز عقارات آلي", path: PATH },
+  ]),
+  faqPageNode(FAQ),
+);
 
 export default function Page() {
   return (
@@ -95,6 +86,15 @@ export default function Page() {
           title="سيلز عقارات آلي: مساعد ذكي يرد ويؤهّل العملاء ويقودهم للمعاينة"
           intro="الفرق بين صفقة وميعاد ضايع هي سرعة الرد. سيلز العقارات الآلي من Botify Agents بيجاوب العملاء على الواتساب في ثوانٍ، بيفهم الميزانية والمنطقة والمساحة، وبيرشّح الوحدات المناسبة من مخزونك."
         />
+
+        <QuickAnswer>
+          <p>
+            <strong>سيلز العقارات الآلي</strong> هو مساعد ذكاء اصطناعي يعمل على واتساب، يرد على
+            استفسارات العملاء في ثوانٍ 24 ساعة، يؤهّل كل عميل بأسئلة عن الميزانية والمنطقة
+            والمساحة ونظام الدفع، يرشّح الوحدات المتاحة من مخزون الشركة فقط، ثم يسلم العميل الجاهز
+            لفريق المبيعات. لا يحل محل الفريق، لكنه يضمن ألا تضيع أي رسالة.
+          </p>
+        </QuickAnswer>
 
         <ContentSection title="ليه سرعة الرد بتفرق في المبيعات العقارية؟">
           <p>
