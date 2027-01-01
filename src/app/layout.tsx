@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { LanguageProvider } from "../lib/i18n";
 import { JsonLd } from "./components/JsonLd";
 import { SITE_NAME, SITE_URL, organizationNode, schemaGraph, websiteNode } from "../lib/schema";
 
 const rootStructuredData = schemaGraph(organizationNode(), websiteNode());
 
 const cairo = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     "WhatsApp Automation",
     "Real Estate AI",
     "Botify Agents",
-    "Dextra-tech",
+    "Dextra Solutions",
   ],
   applicationName: SITE_NAME,
   // favicon.ico and apple-icon.png come from the src/app file conventions.
@@ -49,9 +50,9 @@ export const metadata: Metadata = {
       },
     ],
   },
-  authors: [{ name: "Dextra-tech", url: SITE_URL }],
-  creator: "Dextra-tech",
-  publisher: "Dextra-tech",
+  authors: [{ name: "Dextra Solutions", url: SITE_URL }],
+  creator: "Dextra Solutions",
+  publisher: "Dextra Solutions",
   alternates: {
     canonical: "/",
   },
@@ -89,6 +90,8 @@ export const viewport: Viewport = {
   ],
 };
 
+const LANG_BOOTSTRAP = `(function(){try{var l=localStorage.getItem('botify-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -96,10 +99,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOTSTRAP }} />
+      </head>
       <body className={`${cairo.className} min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300`}>
         <JsonLd data={rootStructuredData} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

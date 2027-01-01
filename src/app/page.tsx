@@ -1,14 +1,6 @@
-import { Header } from "./components/Header";
-import { Footer } from "./components/Footer";
-import { PricingSection } from "./components/PricingSection";
 import { JsonLd } from "./components/JsonLd";
-import { Hero } from "./components/home/Hero";
-import { Definition } from "./components/home/Definition";
-import { Features } from "./components/home/Features";
-import { HowItWorks } from "./components/home/HowItWorks";
-import { Comparison } from "./components/home/Comparison";
-import { Faq, FAQ_ITEMS } from "./components/home/Faq";
-import { CtaBanner } from "./components/home/CtaBanner";
+import { HomeContent } from "./home-content";
+import { FAQ_ITEMS } from "../data/faq";
 import {
   SITE_NAME,
   SITE_URL,
@@ -28,7 +20,7 @@ const structuredData = schemaGraph(
     path: "/",
     name: `${SITE_NAME} | بوت واتساب ذكي للمبيعات العقارية`,
     description: HOME_DESCRIPTION,
-    dateModified: "2026-12-30",
+    dateModified: "2027-01-01",
   }),
   breadcrumbNode([
     { name: "الرئيسية", path: "/" },
@@ -69,18 +61,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={structuredData} />
-      <Header />
-      <main className="flex-1">
-        <Hero />
-        <Definition />
-        <Features />
-        <HowItWorks />
-        <Comparison />
-        <PricingSection />
-        <Faq />
-        <CtaBanner />
-      </main>
-      <Footer />
+      <HomeContent />
     </>
   );
 }

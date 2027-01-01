@@ -1,45 +1,37 @@
+"use client";
+
 import { ChevronDown } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { useLanguage } from "../../../lib/i18n";
+import { FAQ_ITEMS, FAQ_ITEMS_EN } from "../../../data/faq";
 
-export const FAQ_ITEMS = [
-  {
-    q: "إزاي البوت بيتعامل مع طلبات العقارات المعقدة؟",
-    a: "مساعد Botify Agents متدرب على لغة السوق العقاري. بيقرأ كتالوج عقاراتك، ويفهم متطلبات العميل زي الميزانية والمنطقة المفضلة والمساحة، ويرد فوراً على واتساب برد دقيق ومناسب.",
+export { FAQ_ITEMS };
+
+const COPY = {
+  ar: {
+    eyebrow: "الأسئلة الشائعة",
+    title: "أسئلة يسألها أصحاب الشركات",
+    subtitle: "كل ما تحتاج معرفته عن تشغيل المساعد الذكي في شغل المبيعات العقارية.",
   },
-  {
-    q: "هل البوت يقدر يفلتر العملاء قبل تدخل فريق المبيعات؟",
-    a: "أيوه. البوت بيسأل العميل أسئلة محددة عشان يعرف احتياجاته. ولما العميل يبقى جاهز للمعاينة أو طلب العقد، بيسلم كل التفاصيل والرسائل لفريق المبيعات عشان يكمل معاه.",
+  en: {
+    eyebrow: "FAQ",
+    title: "Questions business owners ask",
+    subtitle: "Everything you need to know about running the AI assistant in real estate sales.",
   },
-  {
-    q: "قد إيه يستغرق تشغيل أتمتة واتساب لشركتي؟",
-    a: "الربط سريع. بنربط رقم واتساب الرسمي للشركة ونحمّل قائمة عقاراتك في أقل من 48 ساعة.",
-  },
-  {
-    q: "هل بيانات عملائي وعقاراتي آمنة؟",
-    a: "أيوه. كل بيانات المحادثات والعملاء والمخزون معزولة داخل مساحة شركتك الخاصة، ومش بتظهر لأي شركة تانية على المنصة.",
-  },
-  {
-    q: "هل Botify Agents بديل عن فريق المبيعات؟",
-    a: "لا. المساعد بيستلم أول رسالة ويرد ويأهّل ويطابق مع المخزون، وبعدها بيسلّم العميل الجاهز لفريق المبيعات عشان يكمل المعاينة والتعاقد.",
-  },
-  {
-    q: "هل المنصة تعمل مع شركات العقارات في الخليج؟",
-    a: "أيوه. المنصة تدعم اللهجة المصرية والخليجية، وبتستخدمها شركات ومطورو عقارات ووسطاء في مصر والسعودية والإمارات.",
-  },
-];
+} as const;
 
 export function Faq() {
+  const { lang } = useLanguage();
+  const t = COPY[lang];
+  const items = lang === "ar" ? FAQ_ITEMS : FAQ_ITEMS_EN;
+
   return (
     <section id="faq" className="border-t border-slate-200/70 py-20 dark:border-slate-800/70">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="الأسئلة الشائعة"
-          title="أسئلة يسألها أصحاب الشركات"
-          subtitle="كل ما تحتاج معرفته عن تشغيل المساعد الذكي في شغل المبيعات العقارية."
-        />
+        <SectionHeading eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
         <div className="space-y-3">
-          {FAQ_ITEMS.map((item) => (
+          {items.map((item) => (
             <details
               key={item.q}
               className="group rounded-2xl border border-slate-200 bg-white px-6 py-5 open:shadow-sm dark:border-slate-800 dark:bg-slate-900/40"

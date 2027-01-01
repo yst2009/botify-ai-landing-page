@@ -1,6 +1,6 @@
 export const SITE_URL = "https://www.dextrasolutions.tech";
 export const SITE_NAME = "Botify Agents";
-export const ORG_NAME = "Dextra-tech";
+export const ORG_NAME = "Dextra Solutions";
 export const ORG_PHONE = "+201028086887";
 
 export const ORG_ID = `${SITE_URL}/#organization`;
@@ -56,6 +56,7 @@ export function organizationNode() {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: ORG_PHONE,
+      email: "botify-agents@dextrasolutions.tech",
       contactType: "sales",
       areaServed: ["EG", "SA", "AE"],
       availableLanguage: ["ar", "en"],
