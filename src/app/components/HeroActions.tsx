@@ -10,20 +10,20 @@ const COPY = {
 } as const;
 
 export function HeroActions() {
-  const { lang } = useLanguage();
+  const { lang, localize } = useLanguage();
   const t = COPY[lang];
 
   return (
     <div className="flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
       <Link
-        href="/demo"
+        href={localize("/demo")}
         className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 sm:w-auto dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950"
       >
         <Play size={16} className="fill-current" />
         {t.demo}
       </Link>
       <Link
-        href="/#features"
+        href={localize("/#features")}
         className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 sm:w-auto dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
       >
         {t.features}

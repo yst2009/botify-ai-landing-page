@@ -8,6 +8,11 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const SOFTWARE_ID = `${SITE_URL}/#software`;
 export const LOGO_URL = `${SITE_URL}/logo-mark.png`;
 export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
+export const OG_IMAGE_ALT = "Botify Agents — AI Sales Agent for Real Estate on WhatsApp";
+
+function isEnglishPath(path: string) {
+  return path === "/en" || path.startsWith("/en/");
+}
 
 /** Shared Open Graph fields so every page keeps the same site name and locale. */
 export function openGraphMeta({
@@ -21,13 +26,22 @@ export function openGraphMeta({
   path: string;
   type?: "website" | "article";
 }) {
+  const english = isEnglishPath(path);
   return {
     title,
     description,
     url: path,
     siteName: SITE_NAME,
-    locale: "ar_EG",
+    locale: english ? "en_US" : "ar_EG",
     type,
+    images: [
+      {
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
+      },
+    ],
   };
 }
 
@@ -70,12 +84,47 @@ export function websiteNode() {
     "@id": WEBSITE_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    inLanguage: "ar",
+    inLanguage: ["ar", "en"],
     publisher: { "@id": ORG_ID },
   };
 }
 
-export function softwareApplicationNode() {
+export function softwareApplicationNode(lang: "ar" | "en" = "ar") {
+  if (lang === "en") {
+    return {
+      "@type": "SoftwareApplication",
+      "@id": SOFTWARE_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/en`,
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "AI sales agent for WhatsApp",
+      operatingSystem: "Web, WhatsApp",
+      inLanguage: ["en", "ar"],
+      isAccessibleForFree: true,
+      description:
+        "Botify Agents is an AI real estate sales agent on WhatsApp. It replies to buyers in seconds, matches requests with your property inventory, and guides them to a viewing.",
+      image: OG_IMAGE_URL,
+      featureList: [
+        "Instant 24/7 automated replies to WhatsApp leads",
+        "Assistant trained on your property catalog from Excel or PDF",
+        "Lead qualification and matching with available units only",
+        "Handoff of ready buyers to your sales team",
+        "Dashboard to follow conversations and leads",
+      ],
+      publisher: { "@id": ORG_ID },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Trial plan",
+          description: "7-day trial for real estate companies",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        { "@type": "Offer", name: "Pro plan", price: "300", priceCurrency: "USD" },
+        { "@type": "Offer", name: "Pro Max plan", price: "500", priceCurrency: "USD" },
+      ],
+    };
+  }
   return {
     "@type": "SoftwareApplication",
     "@id": SOFTWARE_ID,
@@ -139,11 +188,13 @@ export function webPageNode({
   name,
   description,
   dateModified,
+  lang,
 }: {
   path: string;
   name: string;
   description: string;
   dateModified: string;
+  lang?: "ar" | "en";
 }) {
   return {
     "@type": "WebPage",
@@ -151,7 +202,7 @@ export function webPageNode({
     url: absoluteUrl(path),
     name,
     description,
-    inLanguage: "ar",
+    inLanguage: lang ?? (isEnglishPath(path) ? "en" : "ar"),
     dateModified,
     isPartOf: { "@id": WEBSITE_ID },
     publisher: { "@id": ORG_ID },

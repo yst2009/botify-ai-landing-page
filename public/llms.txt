@@ -1,37 +1,36 @@
 # Botify Agents
 
-> Botify Agents is an AI real-estate sales agent for WhatsApp by Dextra-tech. It answers property buyer messages in seconds, 24/7, qualifies leads, matches requests to the company's own property inventory (Excel/PDF catalog), and hands ready buyers to the sales team. Markets: Egypt, Saudi Arabia, UAE. Languages: Arabic (Egyptian and Gulf dialects) and English.
+> Botify Agents is an AI real-estate sales agent for WhatsApp by Dextra Solutions. It answers property buyer messages in seconds, 24/7, qualifies leads, matches requests to the company's own property inventory (Excel/PDF catalog), and hands ready buyers to the sales team. Markets: Egypt, Saudi Arabia, UAE. Languages: Arabic (Egyptian and Gulf dialects) and English.
 
 ## Key facts
 
 - Product: Botify Agents (منصة Botify Agents) — AI WhatsApp sales agent for real estate.
-- Company: Dextra-tech (https://www.dextrasolutions.tech).
+- Company: Dextra Solutions (https://www.dextrasolutions.tech).
+- B2B contact: botify-agents@dextrasolutions.tech · Book a 15-min live demo: https://cal.com/botify-agents/15min · WhatsApp +201028086887.
 - Channel: the company's official WhatsApp number (WhatsApp Business / Cloud API).
 - Setup time: less than 48 hours (upload property catalog, connect number).
-- Free trial: 7 days for real-estate companies (refundable symbolic deposit).
-- Pricing (Gulf and international, USD/month): Pro 300, Pro Max 500.
+- Free trial: 7 days for real-estate companies (refundable symbolic deposit: USD 50 / EGP 1,000).
+- Pricing (Gulf and international, USD/month): Pro 300, Pro Max 500. Save 20% with annual billing.
 - Pricing (Egypt, EGP/month): Pro 3,500–4,500, Pro Max 6,000–7,500.
+- Pricing excludes Meta (WhatsApp Cloud API) conversation fees, which the client pays directly to Meta. Additional conversation bundles are available if the monthly limit is exceeded.
+- Pro includes basic dashboard access and a per-customer Mute Toggle for manual takeover.
 - Main markets: Egypt (EG), Saudi Arabia (SA), United Arab Emirates (AE).
-- Contact: WhatsApp +201028086887.
 - Not a replacement for sales teams: it handles the first response, qualification and inventory matching, then hands over qualified leads.
-
-## What the agent does
-
-1. Replies to every WhatsApp message in seconds, 24/7.
-2. Learns the company's property catalog from an Excel or PDF file.
-3. Asks qualification questions: budget, area, size, rooms, payment plan.
-4. Matches the request only to available inventory and avoids reserved units.
-5. Answers repeat questions about installments, locations and viewing times.
-6. Hands qualified buyers to the sales team with full conversation details.
-7. Keeps each company's data isolated.
+- Live benchmark: ~9 seconds average first-response time and inventory matching; fuzzy inventory search in PostgreSQL (pg_trgm + PL/pgSQL); Redis Queues decouple message ingestion from processing.
+- Data isolation: each company's data is isolated in Supabase PostgreSQL with Row-Level Security (RLS). Conversations are never sold, shared, or used to train external AI models. The company owns its WhatsApp number and can export or delete its data at any time.
 
 ## Pages
 
-- [Home — Botify Agents](https://www.dextrasolutions.tech/): Overview, what Botify Agents is, features, how it works, comparison with manual replies, pricing, FAQ.
+- [Home — Botify Agents (Arabic)](https://www.dextrasolutions.tech/): Overview, features, how it works, live benchmark, comparison with manual replies, pricing, FAQ.
+- [Home — Botify Agents (English)](https://www.dextrasolutions.tech/en): English version of the home page.
+- [Interactive demo (Arabic)](https://www.dextrasolutions.tech/demo) · [Interactive demo (English)](https://www.dextrasolutions.tech/en/demo): Guided WhatsApp-style demo with predefined scenarios.
+- [Pricing (Arabic)](https://www.dextrasolutions.tech/pricing) · [Pricing (English)](https://www.dextrasolutions.tech/en/pricing): Plans, prices in USD and EGP, trial terms, Meta fees note.
+- [Security & Data Privacy (Arabic)](https://www.dextrasolutions.tech/security) · [Security & Data Privacy (English)](https://www.dextrasolutions.tech/en/security): Data isolation (RLS), number and data ownership, reliability.
+- [Contact sales (Arabic)](https://www.dextrasolutions.tech/contact) · [Contact sales (English)](https://www.dextrasolutions.tech/en/contact): Booking link, business email, WhatsApp.
+- [Privacy Policy](https://www.dextrasolutions.tech/privacy) · [Terms of Service](https://www.dextrasolutions.tech/terms): Legal terms (Arabic; English at /en/privacy and /en/terms).
 - [WhatsApp bot for real estate](https://www.dextrasolutions.tech/whatsapp-bot-for-real-estate): AI WhatsApp bot for real-estate companies.
 - [Real estate AI sales agent](https://www.dextrasolutions.tech/real-estate-ai-sales-agent): AI sales agent that replies, qualifies and books viewings.
 - [WhatsApp automation for real estate](https://www.dextrasolutions.tech/whatsapp-automation-for-real-estate): WhatsApp automation for leads from ads and campaigns.
-- [Pricing](https://www.dextrasolutions.tech/pricing): Plans, prices in USD and EGP, trial terms.
 - [Blog](https://www.dextrasolutions.tech/blog): Practical guides for real-estate companies.
 - [WhatsApp sales automation guide](https://www.dextrasolutions.tech/blog/whatsapp-sales-automation): Step-by-step guide to WhatsApp sales automation.
 - [How to choose a WhatsApp bot for real estate](https://www.dextrasolutions.tech/blog/whatsapp-bot-buyer-guide): 10 questions to ask before buying.
@@ -48,10 +47,10 @@ No. It handles the first reply, qualification and inventory matching. The sales 
 Less than 48 hours: upload the property catalog (Excel or PDF) and connect the company's official WhatsApp number.
 
 **What does it cost?**
-7-day free trial. Pro: 300 USD/month (Gulf and international). Pro Max: 500 USD/month. Egypt prices in EGP: Pro 3,500–4,500, Pro Max 6,000–7,500.
+7-day free trial. Pro: 300 USD/month (Gulf and international), including basic dashboard access and Mute Toggle. Pro Max: 500 USD/month. Egypt prices in EGP: Pro 3,500–4,500, Pro Max 6,000–7,500. Meta WhatsApp Cloud API fees are paid directly to Meta.
 
 **Which markets and languages?**
 Egypt, Saudi Arabia and the UAE. Arabic (Egyptian and Gulf) and English.
 
 **Is company data isolated?**
-Yes. Each company's conversations, leads and inventory are isolated in its own workspace.
+Yes. Each company's conversations, leads and inventory are isolated in its own workspace using Row-Level Security.

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, Calendar, Mail, MessageCircle } from "lucide-react";
 import { useLanguage } from "../../../lib/i18n";
+import { trackCta } from "../../../lib/analytics";
 import {
   BOOKING_URL,
   CONTACT_EMAIL,
@@ -34,7 +35,7 @@ const COPY = {
 } as const;
 
 export function CtaBanner() {
-  const { lang } = useLanguage();
+  const { lang, localize } = useLanguage();
   const t = COPY[lang];
   const whatsappHref = lang === "ar" ? WHATSAPP_LINK : WHATSAPP_LINK_EN;
 
@@ -63,6 +64,7 @@ export function CtaBanner() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackCta("cta_whatsapp", { placement: "contact_banner" })}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-400 sm:w-auto"
               >
                 <MessageCircle size={18} />
@@ -72,13 +74,14 @@ export function CtaBanner() {
                 href={BOOKING_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackCta("cta_booking", { placement: "contact_banner" })}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/60 bg-emerald-500/10 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-emerald-500/20 sm:w-auto"
               >
                 <Calendar size={18} />
                 {t.booking}
               </a>
               <Link
-                href="/pricing"
+                href={localize("/pricing")}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-slate-800 sm:w-auto"
               >
                 {t.pricing}
@@ -89,6 +92,7 @@ export function CtaBanner() {
             <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center justify-center gap-3 border-t border-slate-800 pt-8 text-sm font-semibold text-slate-300 sm:flex-row sm:gap-8">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
+                onClick={() => trackCta("cta_email", { placement: "contact_banner" })}
                 className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
               >
                 <Mail size={16} className="text-emerald-400" />
@@ -97,7 +101,7 @@ export function CtaBanner() {
                 </span>
               </a>
               <Link
-                href="/security"
+                href={localize("/security")}
                 className="inline-flex items-center gap-2 transition-colors hover:text-emerald-400"
               >
                 {t.security}

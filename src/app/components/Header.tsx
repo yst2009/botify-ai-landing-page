@@ -5,6 +5,7 @@ import { Calendar, MessageCircle } from "lucide-react";
 import { LogoBadge } from "./LogoBadge";
 import { ThemeToggle } from "./ThemeToggle";
 import { useLanguage, type Lang } from "../../lib/i18n";
+import { trackCta } from "../../lib/analytics";
 import {
   BOOKING_URL,
   WHATSAPP_LINK,
@@ -44,7 +45,7 @@ const LANGS: { value: Lang; label: string }[] = [
 ];
 
 export function Header() {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, localize } = useLanguage();
   const t = COPY[lang];
   const whatsappHref = lang === "ar" ? WHATSAPP_LINK : WHATSAPP_LINK_EN;
 
@@ -54,7 +55,7 @@ export function Header() {
         <div className="flex h-20 items-center justify-between gap-4 xl:gap-6">
           <div className="flex items-center gap-5 xl:gap-7">
             <Link
-              href="/"
+              href={localize("/")}
               className="flex shrink-0 items-center gap-2.5 text-xl font-black tracking-tight text-slate-900 sm:gap-3 sm:text-2xl dark:text-white"
             >
               <LogoBadge priority />
@@ -64,7 +65,7 @@ export function Header() {
               {t.nav.map((item) => (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={localize(item.href)}
                   className="whitespace-nowrap text-[13px] font-semibold text-slate-600 transition-colors hover:text-emerald-600 2xl:text-sm dark:text-slate-300 dark:hover:text-emerald-400"
                 >
                   {item.label}
@@ -100,6 +101,7 @@ export function Header() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCta("cta_whatsapp", { placement: "header" })}
               className="hidden items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13px] font-bold text-slate-900 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-white dark:hover:bg-slate-900 lg:inline-flex"
             >
               <MessageCircle size={16} className="text-emerald-600 dark:text-emerald-400" />
@@ -109,6 +111,7 @@ export function Header() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackCta("cta_booking", { placement: "header" })}
               className="hidden items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-emerald-600 px-3.5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-emerald-700 lg:inline-flex dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
             >
               <Calendar size={16} />
@@ -122,6 +125,7 @@ export function Header() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_whatsapp", { placement: "header_mobile" })}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:text-white dark:hover:bg-slate-900"
           >
             <MessageCircle size={16} className="text-emerald-600 dark:text-emerald-400" />
@@ -131,6 +135,7 @@ export function Header() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_booking", { placement: "header_mobile" })}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
           >
             <Calendar size={16} className="shrink-0" />

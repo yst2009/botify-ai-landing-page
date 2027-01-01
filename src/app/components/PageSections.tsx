@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "../../lib/i18n";
+import { trackCta } from "../../lib/analytics";
 import {
   BOOKING_URL,
   CONTACT_EMAIL,
@@ -53,7 +54,7 @@ export function PageHero({
   title: string;
   intro: string;
 }) {
-  const { lang } = useLanguage();
+  const { lang, localize } = useLanguage();
   const t = LABELS[lang];
   const whatsappHref = lang === "ar" ? WHATSAPP_LINK : WHATSAPP_LINK_EN;
 
@@ -73,6 +74,7 @@ export function PageHero({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_whatsapp", { placement: "page_hero" })}
             className={PRIMARY_BUTTON}
           >
             {t.trial}
@@ -81,11 +83,12 @@ export function PageHero({
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_booking", { placement: "page_hero" })}
             className={SECONDARY_BUTTON}
           >
             {t.ctaBook}
           </a>
-          <Link href="/pricing" className={SECONDARY_BUTTON}>
+          <Link href={localize("/pricing")} className={SECONDARY_BUTTON}>
             {t.seePricing}
           </Link>
         </div>
@@ -167,7 +170,7 @@ export function CtaSection({
   title?: string;
   text?: string;
 }) {
-  const { lang } = useLanguage();
+  const { lang, localize } = useLanguage();
   const t = LABELS[lang];
   const whatsappHref = lang === "ar" ? WHATSAPP_LINK : WHATSAPP_LINK_EN;
 
@@ -185,6 +188,7 @@ export function CtaSection({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_whatsapp", { placement: "cta_section" })}
             className={PRIMARY_BUTTON}
           >
             {t.ctaTrial}
@@ -193,11 +197,12 @@ export function CtaSection({
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_booking", { placement: "cta_section" })}
             className={SECONDARY_BUTTON}
           >
             {t.ctaBook}
           </a>
-          <Link href="/" className={SECONDARY_BUTTON}>
+          <Link href={localize("/")} className={SECONDARY_BUTTON}>
             {t.ctaPlatform}
           </Link>
         </div>

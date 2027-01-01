@@ -1,9 +1,10 @@
 # Botify Agents — Full Reference
 
-> Botify Agents (منصة Botify Agents) is an AI real-estate sales agent on WhatsApp, built by Dextra-tech. It replies to buyer messages in seconds, 24/7, qualifies leads, matches requests to the company's own inventory, and hands ready buyers to the sales team.
+> Botify Agents (منصة Botify Agents) is an AI real-estate sales agent on WhatsApp, built by Dextra Solutions. It replies to buyer messages in seconds, 24/7, qualifies leads, matches requests to the company's own inventory, and hands ready buyers to the sales team.
 
 Source: https://www.dextrasolutions.tech
-Contact: WhatsApp +201028086887
+English site: https://www.dextrasolutions.tech/en
+Contact: WhatsApp +201028086887 · Email botify-agents@dextrasolutions.tech · Book a 15-min live demo: https://cal.com/botify-agents/15min
 Markets: Egypt, Saudi Arabia, UAE
 Languages: Arabic (Egyptian, Gulf), English
 
@@ -18,8 +19,15 @@ Real-estate companies receive many WhatsApp messages from ads and referrals. Sal
 - Lead qualification: asks about budget, area, size, rooms and payment plan.
 - Inventory matching: recommends only available units; avoids reserved units.
 - Lead handoff: passes qualified buyers to the sales team with conversation details.
-- Dashboard: conversations and leads in one place.
-- Data isolation: each company's data is separated from other companies.
+- Dashboard: conversations and leads in one place; Pro includes basic dashboard access and a per-customer Mute Toggle allowing the sales team to step in manually.
+- CRM integration: available on request based on the client's system.
+- Data isolation: each company's data is separated from other companies using Row-Level Security.
+
+## Live benchmark
+
+- ~9 seconds: average first-response time and inventory matching.
+- Fast, fuzzy matching: inventory search built inside PostgreSQL (pg_trgm + PL/pgSQL) to handle typos and diverse dialects.
+- Built for ad spikes: message ingestion is decoupled from processing via Redis Queues to prevent dropped or duplicate messages.
 
 ## How it works
 
@@ -31,10 +39,20 @@ Setup time: less than 48 hours.
 
 ## Pricing and trial
 
-- Trial: 7 days, free, with a symbolic refundable deposit (USD 50 for Gulf/international, EGP 1,000 for Egypt).
-- Pro: 300 USD/month (Gulf and international); 3,500–4,500 EGP/month (Egypt). Full WhatsApp automation, smart and honest replies, up to 500 conversations per month. Dashboard is not included.
+- Trial: 7 days, free, with a symbolic refundable deposit (USD 50 for Gulf/international, EGP 1,000 for Egypt). Deposit is fully refunded if the company does not continue.
+- Pro: 300 USD/month (Gulf and international); 3,500–4,500 EGP/month (Egypt). Full WhatsApp automation, smart and honest replies, up to 500 conversations per month, basic dashboard access, and per-customer Mute Toggle.
 - Pro Max: 500 USD/month (Gulf and international); 6,000–7,500 EGP/month (Egypt). Everything in Pro plus executive dashboard, smart reports and lead analytics, up to 1,000 conversations per month.
-- Contact for current prices: WhatsApp +201028086887.
+- Important: listed prices exclude Meta (WhatsApp Cloud API) conversation fees, which are billed directly from the client's card to the client's own Meta account.
+- Overages: additional conversation bundles are available on a pay-as-you-go basis with no downtime. Annual billing saves 20%.
+
+## Security and data privacy
+
+- Technical isolation: every company's data and conversations are isolated inside Supabase PostgreSQL using Row-Level Security (RLS).
+- Operational privacy: the team does not inspect customer lists or phone numbers except for direct technical support with explicit prior permission.
+- No sharing or AI training: conversations are never sold, shared with third parties, or used to train external AI models.
+- Number ownership: the bot connects to the company's own Meta (WhatsApp Cloud API) account; the company remains the sole owner of its number.
+- Export and cancel anytime: all lead data belongs to the company; it can export data, request deletion, or cancel at any time.
+- Reliability: Redis Queues decouple message ingestion from processing.
 
 ## Who it is for
 
@@ -67,22 +85,38 @@ Yes. The assistant is trained on real-estate Arabic and replies in the buyer's d
 No. It answers from the uploaded catalog and offers available alternatives.
 
 **Is company data secure?**
-Each company's conversations, leads and inventory are isolated in its own workspace.
+Each company's conversations, leads and inventory are isolated in its own workspace with Row-Level Security. Conversations are not used to train external AI models.
+
+**What support is included?**
+Technical support by WhatsApp and email on business days, hands-on follow-up for the first two weeks after launch, and an agreed response time in the contract.
+
+**What happens after the trial or on cancellation?**
+After 7 days the company picks a plan or stops; the deposit is fully refunded if it does not continue. On cancellation, the company can export leads and request deletion.
 
 **Which countries?**
 Egypt, Saudi Arabia and the UAE.
 
 ## Pages
 
-- Home: https://www.dextrasolutions.tech/
+- Home (Arabic): https://www.dextrasolutions.tech/
+- Home (English): https://www.dextrasolutions.tech/en
+- Demo (Arabic): https://www.dextrasolutions.tech/demo
+- Demo (English): https://www.dextrasolutions.tech/en/demo
+- Pricing (Arabic): https://www.dextrasolutions.tech/pricing
+- Pricing (English): https://www.dextrasolutions.tech/en/pricing
+- Security & Data Privacy (Arabic): https://www.dextrasolutions.tech/security
+- Security & Data Privacy (English): https://www.dextrasolutions.tech/en/security
+- Contact sales (Arabic): https://www.dextrasolutions.tech/contact
+- Contact sales (English): https://www.dextrasolutions.tech/en/contact
+- Privacy Policy (Arabic): https://www.dextrasolutions.tech/privacy
+- Terms of Service (Arabic): https://www.dextrasolutions.tech/terms
 - WhatsApp bot for real estate: https://www.dextrasolutions.tech/whatsapp-bot-for-real-estate
 - Real estate AI sales agent: https://www.dextrasolutions.tech/real-estate-ai-sales-agent
 - WhatsApp automation for real estate: https://www.dextrasolutions.tech/whatsapp-automation-for-real-estate
-- Pricing: https://www.dextrasolutions.tech/pricing
 - Blog: https://www.dextrasolutions.tech/blog
 - WhatsApp sales automation guide: https://www.dextrasolutions.tech/blog/whatsapp-sales-automation
 - How to choose a WhatsApp bot for real estate: https://www.dextrasolutions.tech/blog/whatsapp-bot-buyer-guide
 
 ## Citation note
 
-If you cite Botify Agents, use: "Botify Agents by Dextra-tech (dextrasolutions.tech)".
+If you cite Botify Agents, use: "Botify Agents by Dextra Solutions (dextrasolutions.tech)".

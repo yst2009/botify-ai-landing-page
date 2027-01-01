@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle, Info, X } from "lucide-react";
 import { useLanguage } from "../../lib/i18n";
 import { BOOKING_URL, WHATSAPP_LINK, WHATSAPP_LINK_EN } from "../../lib/contact";
+import { trackCta } from "../../lib/analytics";
 
 type Region = "GLOBAL" | "EG";
 
@@ -275,6 +276,7 @@ export function PricingSection() {
                 href={plan.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackCta("cta_plan_whatsapp", { plan: plan.name })}
                 className={`mt-8 block rounded-xl py-3.5 text-center text-sm font-bold transition-colors ${
                   plan.featured
                     ? "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
@@ -303,6 +305,7 @@ export function PricingSection() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_booking", { placement: "pricing" })}
             className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
           >
             {t.bookDemo}
@@ -311,6 +314,7 @@ export function PricingSection() {
             href={lang === "ar" ? WHATSAPP_LINK : WHATSAPP_LINK_EN}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackCta("cta_whatsapp", { placement: "pricing" })}
             className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
           >
             {lang === "ar" ? "ابدأ تجربة مجانية على واتساب" : "Start a free trial on WhatsApp"}

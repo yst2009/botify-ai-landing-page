@@ -86,7 +86,7 @@ function currentTime(locale: string): string {
 }
 
 export function DemoExperience() {
-  const { lang } = useLanguage();
+  const { lang, localize } = useLanguage();
   const t = COPY[lang];
   const scenarios = getDemoScenarios(lang);
 
@@ -220,7 +220,7 @@ export function DemoExperience() {
           </div>
 
           <Link
-            href="/"
+            href={localize("/")}
             className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <ArrowLeft size={16} className="rtl:rotate-180" />

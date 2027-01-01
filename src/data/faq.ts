@@ -23,6 +23,18 @@ export const FAQ_ITEMS = [
     q: "هل المنصة تعمل مع شركات العقارات في الخليج؟",
     a: "أيوه. المنصة تدعم اللهجة المصرية والخليجية، وبتستخدمها شركات ومطورو عقارات ووسطاء في مصر والسعودية والإمارات.",
   },
+  {
+    q: "هل يمكن ربط Botify Agents بنظام CRM عندنا؟",
+    a: "أيوه. كل المحادثات والعملاء المحتملين متاحين في لوحة التحكم للتصدير، ويمكن تجهيز ربط مع CRM عند الطلب حسب النظام اللي بتستخدمه شركتك.",
+  },
+  {
+    q: "إيه مستوى الدعم الفني بعد التشغيل؟",
+    a: "دعم فني عبر الواتساب والإيميل في أيام العمل، ومتابعة مباشرة أول أسبوعين بعد التشغيل ومدة رد متفق عليها في العقد.",
+  },
+  {
+    q: "إيه اللي يحصل بعد انتهاء التجربة أو عند الإلغاء؟",
+    a: "بعد 7 أيام تختار الاستمرار على باقة أو إيقاف الخدمة، والتأمين بيرجع بالكامل لو مكملتش. وعند الإلغاء تقدر تصدّر كل بيانات العملاء المحتملين وتطلب حذفها في أي وقت.",
+  },
 ];
 
 export const FAQ_ITEMS_EN = [
@@ -49,5 +61,17 @@ export const FAQ_ITEMS_EN = [
   {
     q: "Does the platform work with real estate companies in the Gulf?",
     a: "Yes. The platform supports Egyptian and Gulf dialects, and is used by companies, developers, and brokers in Egypt, Saudi Arabia, and the UAE.",
+  },
+  {
+    q: "Can Botify Agents connect to our CRM?",
+    a: "Yes. All conversations and leads are available in the dashboard for export, and a CRM integration can be set up on request based on the system your company uses.",
+  },
+  {
+    q: "What support do we get after launch?",
+    a: "Technical support by WhatsApp and email on business days, hands-on follow-up for the first two weeks after launch, and an agreed response time in your contract.",
+  },
+  {
+    q: "What happens after the trial ends or if we cancel?",
+    a: "After 7 days you choose a plan or stop the service, and the deposit is fully refunded if you do not continue. If you cancel, you can export all lead data and request deletion at any time.",
   },
 ];
