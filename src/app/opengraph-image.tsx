@@ -21,13 +21,16 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 34, color: "#6ee7b7", fontWeight: 700, marginBottom: 20 }}>
-          Dextra-tech · Botify Agents
+        <div style={{ fontSize: 48, color: "#ffffff", fontWeight: 800, marginBottom: 16 }}>
+          Botify Agents
         </div>
-        <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.1 }}>
+        <div style={{ fontSize: 26, color: "#6ee7b7", fontWeight: 700, marginBottom: 32 }}>
+          by Dextra Solutions
+        </div>
+        <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.1 }}>
           AI Sales Agent for Real Estate
         </div>
-        <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.1, color: "#6ee7b7" }}>
+        <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.1, color: "#6ee7b7" }}>
           on WhatsApp, 24/7
         </div>
         <div style={{ fontSize: 30, marginTop: 32, color: "#d1fae5" }}>

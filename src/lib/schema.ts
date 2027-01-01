@@ -7,7 +7,7 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const SOFTWARE_ID = `${SITE_URL}/#software`;
 export const LOGO_URL = `${SITE_URL}/logo-mark.png`;
-export const OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
+export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_ALT = "Botify Agents — AI Sales Agent for Real Estate on WhatsApp";
 
 function isEnglishPath(path: string) {
@@ -83,6 +83,7 @@ export function websiteNode() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     name: SITE_NAME,
+    alternateName: ["Botify", "Botify Agents — AI Sales Agent for Real Estate on WhatsApp"],
     url: SITE_URL,
     inLanguage: ["ar", "en"],
     publisher: { "@id": ORG_ID },
